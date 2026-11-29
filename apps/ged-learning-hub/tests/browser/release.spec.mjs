@@ -20,3 +20,6 @@ test('full JSON export round-trips records and attachment contents',async({page}
  await page.locator('#v11RestoreProtect').check();await page.locator('[data-v11="restore"]').click();await expect.poll(()=>page.evaluate(()=>data.attempts.length)).toBe(1);
  expect(await page.evaluate(async()=>({correct:data.attempts[0].correct,total:data.attempts[0].total,files:(await dbAll()).length,text:await (await dbAll())[0].blob.text()}))).toEqual({correct:7,total:8,files:1,text:'%PDF-synthetic'});
 });
+test('brand mark keeps its proportions and stays inside phone, tablet and desktop viewports',async({page})=>{
+ for(const width of [320,768,1440]){await page.setViewportSize({width,height:900});await page.goto('/');const logo=page.locator('.dbuilds-brand-logo');await logo.scrollIntoViewIfNeeded();await expect.poll(()=>logo.evaluate(el=>el.complete&&el.naturalWidth)).toBe(1536);const box=await logo.boundingBox();expect(box.width).toBeLessThanOrEqual(160.5);expect(Math.abs(box.width/box.height-1.5)).toBeLessThan(0.02);expect(box.x).toBeGreaterThanOrEqual(0);expect(box.x+box.width).toBeLessThanOrEqual(width+1);expect(await logo.getAttribute('width')).toBe('1536');expect(await logo.getAttribute('height')).toBe('1024');}
+});

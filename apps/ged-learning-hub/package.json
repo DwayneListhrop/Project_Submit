@@ -1,13 +1,14 @@
 {
   "name": "@dbuilds/ged-learning-hub",
-  "version": "0.13.0-rc.1",
+  "version": "0.13.0-rc.2",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "lint:html": "node tests/static-check.mjs",
     "test:browser": "playwright test",
-    "build": "node scripts/build.mjs"
+    "build": "node scripts/build.mjs",
+    "dev": "node commerce/dev-server.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.58.2",
@@ -15,6 +16,7 @@
     "jsdom": "26.1.0"
   },
   "dependencies": {
+    "@dbuilds/commerce-core": "file:vendor/dbuilds-commerce-core-0.1.2.tgz",
     "@tesseract.js-data/eng": "1.0.0",
     "pdfjs-dist": "4.10.38",
     "tesseract.js": "6.0.1"

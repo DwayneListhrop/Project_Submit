@@ -2,7 +2,7 @@ name: Studio Hub QA
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, codex/ged-learning-hub-v13-commerce]
   schedule:
     # GitHub cron uses UTC; 02:00/14:00 UTC approximates 8 PM/8 AM CST (DST shifts one hour).
     - cron: '0 2,14 * * *'
@@ -25,7 +25,7 @@ concurrency:
 jobs:
   browser:
     name: Browser smoke and QA report
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     defaults:
       run:
